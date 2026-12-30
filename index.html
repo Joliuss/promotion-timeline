@@ -490,7 +490,7 @@ div.empty { padding: 46px 24px; text-align: center; color: var(--muted); backgro
 .onrow.idle .onst { color: var(--muted); }
 .ontag, .tag { display: inline-block; font-size: 13px; font-weight: 500; border-radius: 99px; padding: 0 9px; background: var(--gray-soft); color: var(--muted); }
 .ontag { color: var(--green); background: var(--green-soft); }
-.actlog { display: grid; gap: 9px; max-height: 56vh; overflow-y: auto; align-content: start; grid-template-columns: minmax(0,1fr); }
+.actlog { display: grid; grid-auto-rows: max-content; gap: 9px; max-height: 56vh; overflow-y: auto; align-content: start; grid-template-columns: minmax(0,1fr); }
 .actg { background: var(--bg); border-radius: 22px; overflow: hidden; }
 .actp { display: flex; gap: 13px; align-items: center; width: 100%; text-align: left; border: 0; background: transparent; padding: 13px 18px; transition: background .25s; }
 .actp:hover { background: var(--accent-soft); }
@@ -1769,7 +1769,7 @@ button.cell:hover { background: var(--accent-soft); }
     if (!list.length) { el.innerHTML = `<div class="empty">${rows.length ? 'ไม่พบรายการที่ตรงกับการค้นหา' : `ยังไม่มีประวัติในเดือน ${esc(monthLabel(ym))}`}</div>`; return; }
     const groups = new Map();
     list.forEach(r => {
-      const nm = String(r.who || '').trim(); const key = nm ? 'n:' + nm : 'u:' + (r.uid || '?');
+      const nm = String(r.who || '').trim(); const key = nm ? 'n:' + nm : 'u:none';
       if (!groups.has(key)) groups.set(key, { key, label: nm || acctName(r.uid) || 'ยังไม่เลือกชื่อ', rows: [] });
       groups.get(key).rows.push(r);
     });
