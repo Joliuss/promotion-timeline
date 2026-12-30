@@ -116,7 +116,7 @@ h1, h2, h3, h4, p, ol, ul { margin: 0; }
 .chbtn small { font-size: 13px; opacity: .75; font-variant-numeric: tabular-nums; }
 .chbtn:hover { color: var(--ink); }
 .chbtn.on { background: var(--raise); color: var(--ink); font-weight: 600; }
-.tabadd { flex: none; }
+.tabadd { flex: none; white-space: nowrap; }
 .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 3px 14px; margin: -3px -4px -3px -10px; -webkit-mask: linear-gradient(90deg, transparent, #000 14px calc(100% - 14px), transparent); mask: linear-gradient(90deg, transparent, #000 14px calc(100% - 14px), transparent); scroll-snap-type: x proximity; flex: 0 1 auto; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab { flex: none; scroll-snap-align: start; min-height: 46px; padding: 5px 18px; border-radius: 99px; border: 1px solid var(--edge); background: var(--glass); color: var(--ink); font-size: 14.5px; font-weight: 500; display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start; line-height: 1.3; transition: border-color .25s, background .25s; }
@@ -662,7 +662,7 @@ button.cell:hover { background: var(--accent-soft); }
   .bnav button.on { color: var(--accent-deep); background: var(--accent-soft); font-weight: 600; }
   .bnav .ndot { box-shadow: 0 0 0 2px var(--surface); right: calc(50% - 18px); top: 6px; }
 }
-@media (max-width: 380px) { .dline { grid-template-columns: minmax(0,1fr) !important; gap: 3px; } }
+@media (max-width: 380px) { .chbtn { padding-inline: 14px; } .tab.add { padding-inline: 8px; } .dline { grid-template-columns: minmax(0,1fr) !important; gap: 3px; } }
 @media (max-width: 480px) {
   .pop.sheet { left: 10px; right: 10px; top: auto; bottom: max(10px, env(safe-area-inset-bottom, 0px)); width: auto; max-height: 84vh; overflow-y: auto; }
   .pop.sheet .cal, .pop.sheet.whopop { width: auto; }
@@ -1217,7 +1217,7 @@ button.cell:hover { background: var(--accent-soft); }
 
   /* ---------- patch notes: auto-open only on the release day, once per browser ---------- */
   const RELEASES = [
-    { v: '4.0', date: '2026-12-25', title: 'ใครก็เข้าใช้ได้ ไม่ต้องล็อกอิน', items: [
+    { v: '4.0', date: '2026-12-30', title: 'ใครก็เข้าใช้ได้ ไม่ต้องล็อกอิน', items: [
       ['new', 'เว็บใหม่บน GitHub เปิดลิงก์แล้วใช้ได้เลย'],
       ['new', 'PM ติ๊กส่งแล้วและเขียนหมายเหตุได้'],
       ['new', 'ทีม Planning แก้รอบ แบรนด์ และวันกำหนดได้'],
@@ -1476,7 +1476,8 @@ button.cell:hover { background: var(--accent-soft); }
   /* cross-fade between views where the browser can */
   function smooth(fn) {
     if (!document.startViewTransition || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
-    const t = document.startViewTransition(fn); [t.ready, t.finished, t.updateCallbackDone].forEach(p => p.catch(() => {}));
+    let ran = false; const run = () => { if (!ran) { ran = true; fn(); } };
+    const t = document.startViewTransition(run); setTimeout(() => { if (!ran) { run(); t.skipTransition(); } }, 350); [t.ready, t.finished, t.updateCallbackDone].forEach(p => p.catch(() => {}));
   }
   async function setSale(brandId, mode) {
     if (S.readOnly || !db) return;
