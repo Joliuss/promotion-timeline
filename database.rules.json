@@ -6,7 +6,7 @@
       "cycles": { ".read": "auth != null", "$id": { ".write": "auth != null && newData.exists()", ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 200" } },
       "brands": { ".read": "auth != null", "$id": { ".write": "auth != null && newData.exists()", ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 200" } },
       "status": { ".read": "auth != null", "$id": { ".write": "auth != null && newData.exists()", ".validate": "newData.child('cycle').isString() && newData.child('brand').isString() && $id === newData.child('cycle').val() + '__' + newData.child('brand').val()" } },
-      "settings": { ".read": "auth != null" },
+      "settings": { ".read": "auth != null", "$id": { ".write": "auth != null && !data.exists() && newData.exists()" } },
       "log": { "$ym": { "items": { ".read": "auth != null", ".indexOn": ["at"], "$id": { ".write": "auth != null && !data.exists() && newData.exists()", ".validate": "newData.child('uid').val() === auth.uid && newData.child('at').isString() && newData.child('text').isString() && newData.child('text').val().length <= 400" } } } },
       "online": { ".read": "auth != null", "$c": { ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)", ".validate": "newData.child('uid').val() === auth.uid" } }
     }
